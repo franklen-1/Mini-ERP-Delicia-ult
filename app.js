@@ -1,5 +1,4 @@
-// app.js (Punto de entrada y MenuController)
-// Orquesta el menú y la entrada/salida de usuario
+
 import * as readline from 'node:readline/promises';
 import { stdin as input, stdout as output } from 'node:process';
 
@@ -9,16 +8,14 @@ import { TicketService } from './services/TicketService.js';
 import { ReporteService } from './services/ReporteService.js';
 import { DELICIA_CATALOGO } from './data/productos.js';
 
-// Inicialización de la Interfaz de Línea de Comandos
-const rl = readline.createInterface({ input, output });
 
-// Inicialización de la Tienda y carga de catálogo
+const rl = readline.createInterface({ input, output });
 const tienda = new Tienda('Panadería Delicia');
 DELICIA_CATALOGO.forEach(prod => tienda.agregarProducto(prod));
 
-const clienteActual = new Cliente('Visitante'); // Cliente de prueba en memoria
+const clienteActual = new Cliente('Visitante'); 
 
-// --- Helpers para validación y entrada (Requisito H) ---
+//  para validación y entrada 
 async function promptValidInteger(promptMsg, allowZero = false) {
     let value = NaN;
     let inputStr;
@@ -27,7 +24,7 @@ async function promptValidInteger(promptMsg, allowZero = false) {
     while (isNaN(value) || value < min) {
         inputStr = await rl.question(promptMsg);
 
-        // Requisito H: Entradas vacías/nulas/incorrectas
+        // Condiciones
         if (inputStr === null || inputStr.trim() === '') {
             console.error('Entrada vacía. Por favor, ingrese un valor.');
             continue;
@@ -38,7 +35,7 @@ async function promptValidInteger(promptMsg, allowZero = false) {
         if (isNaN(value)) {
             console.error('Entrada no numérica. Intente de nuevo.');
         } else if (value < min) {
-            // Requisito H: Rechazar cantidades <= 0
+            // Condiciones
             console.error(`La cantidad debe ser un número entero mayor o igual a ${min}.`);
         }
     }
@@ -46,7 +43,7 @@ async function promptValidInteger(promptMsg, allowZero = false) {
 }
 
 
-// --- MenuController Class ---
+//  MenuController
 class MenuController {
     static async mostrarMenu(tiendaInstance, clienteInstance) {
         let salir = false;
@@ -90,11 +87,9 @@ class MenuController {
                     await this.verCarrito(tiendaInstance);
                     break;
                 case 5:
-                    // Llama a ReporteService.resumenCarrito()
                     ReporteService.resumenCarrito(tiendaInstance.carrito);
                     break;
                 case 6:
-                    // Llama a TicketService y luego Tienda.finalizarCompra()
                     this.generarTicketYFinalizar(tiendaInstance, clienteInstance);
                     break;
                 case 7:
@@ -155,10 +150,8 @@ class MenuController {
                 continue;
             }
 
-            // MODIFICACIÓN: Mostrar el ID al seleccionar el producto.
             console.log(`-> Producto seleccionado: [ID: ${productoSeleccionado.id}] ${productoSeleccionado.nombre} (${productoSeleccionado.precioFormateado()})`);
             
-            // Validación de cantidad numérica y > 0
             const cantidad = await promptValidInteger('Ingrese Cantidad: ');
 
             tiendaInstance.agregarAlCarritoPorId(productoSeleccionado.id, cantidad);
@@ -172,19 +165,19 @@ class MenuController {
              return;
         }
         
-        // Llama a Catalogo.buscarPorNombre()
+        // buscarPorNombre
         const resultados = tiendaInstance.catalogo.buscarPorNombre(nombre);
 
         if (resultados.length > 0) {
             console.log(`\n--- ${resultados.length} Resultados de la Búsqueda ---`);
-            // Muestra precio y categoría (Requisito F)
+            // Muestra precio y categoría 
             resultados.forEach(p => console.log(`[${p.id}] ${p.nombre.padEnd(30)} | Precio: ${p.precioFormateado()} | Categoría: ${p.categoria}`));
         } else {
             console.log('Producto no encontrado.');
         }
     }
 
-    // Carrito de compra: Visualizar, Eliminar ítem, Vaciar carrito
+    // Carrito de compra
     static async verCarrito(tiendaInstance) {
         const carrito = tiendaInstance.carrito;
         if (carrito.items().length === 0) {
@@ -192,13 +185,9 @@ class MenuController {
             return;
         }
         
-        // Visualizar carrito con columnas (usa TicketService)
-        TicketService.renderTicket(tiendaInstance, clienteActual);
-        
-        // Muestra el resumen del carrito actual
-        ReporteService.resumenCarrito(carrito); 
 
-        // Opciones de gestión del carrito
+        TicketService.renderTicket(tiendaInstance, clienteActual);
+        ReporteService.resumenCarrito(carrito); 
         const opcion = await rl.question('Desea [E]liminar un ítem, [V]aciar el carrito, o [C]ontinuar? (E/V/C): ');
         const choice = opcion.trim().toUpperCase();
 
@@ -216,10 +205,10 @@ class MenuController {
     }
 
     static generarTicketYFinalizar(tiendaInstance, clienteInstance) {
-        // Generar ticket (usa TicketService)
+        // Generar ticket 
         TicketService.renderTicket(tiendaInstance, clienteInstance);
         
-        // Finalizar la compra (usa Tienda.finalizarCompra)
+        // Finalizar la compra 
         tiendaInstance.finalizarCompra(clienteInstance); 
     }
 
@@ -254,5 +243,4 @@ class MenuController {
     }
 }
 
-// Inicia la aplicación (Flujo de Uso)
 MenuController.mostrarMenu(tienda, clienteActual);

@@ -1,4 +1,4 @@
-// Clases Tienda y TiendaOnline
+
 import { Catalogo } from '../domain/Catalogo.js';
 import { Carrito } from '../domain/Carrito.js';
 import { Cliente } from '../domain/Cliente.js';
@@ -8,7 +8,7 @@ export class Tienda {
         this.nombre = nombre;
         this.catalogo = catalogoInicial; 
         this.carrito = new Carrito();     
-        this.ventas = [];                 // Requisito: ItemCarrito[] (ventas históricas)
+        this.ventas = [];                 // Requisito: ItemCarrito[]
     }
 
     agregarProducto(producto) {
@@ -24,7 +24,7 @@ export class Tienda {
         }
     }
 
-    // Requisito: finalizarCompra(cliente)
+    // Requisito: finalizarCompra
     finalizarCompra(cliente) {
         const itemsComprados = this.carrito.items();
         const totalPagar = this.carrito.total();
@@ -34,7 +34,7 @@ export class Tienda {
             return null;
         }
 
-        // 1. Almacenar la venta histórica (copia de los ítems)
+        // 1. Almacenar la venta histórica 
         this.ventas.push(...itemsComprados.map(item => ({ ...item }))); 
 
         // 2. Agregar al historial del cliente
@@ -48,16 +48,15 @@ export class Tienda {
     }
 }
 
-// Requisito: TiendaOnline (hereda de Tienda – polimorfismo)
+
 export class TiendaOnline extends Tienda {
-    // Método adicional
+
     calcularEnvio(distanciaKm) {
-        // Lógica de ejemplo: $5 base + $0.5 por km. Mínimo $5.
+       
         const costo = 5 + Math.max(0, distanciaKm * 0.5);
         return costo;
     }
 
-    // Requisito: Sobreescribe finalizarCompra() para sumar envío
     finalizarCompra(cliente, distanciaKm = 10) {
         const itemsComprados = this.carrito.items();
         if (itemsComprados.length === 0) {
@@ -65,7 +64,6 @@ export class TiendaOnline extends Tienda {
              return null;
         }
         
-        // 1. Ejecutar la lógica de la Tienda base (almacenar, historial, vaciar)
         const totalBase = super.finalizarCompra(cliente);
         
         if (totalBase !== null) {

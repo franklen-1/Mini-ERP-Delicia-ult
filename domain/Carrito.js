@@ -1,4 +1,4 @@
-// Clase Carrito
+
 import { Producto } from './Producto.js';
 import { ItemCarrito } from './ItemCarrito.js';
 
@@ -10,7 +10,7 @@ export class Carrito {
         return [...this.#items]; 
     }
 
-    // Requisito G: Resumen del carrito (cantidad total de ítems)
+   
     totalCantidadItems() {
         return this.#items.reduce((acc, item) => acc + item.cantidad, 0);
     }
@@ -18,7 +18,7 @@ export class Carrito {
     agregar(producto, cantidad) {
         if (!(producto instanceof Producto)) return console.error("Error: Debe ser una instancia de Producto.");
         
-        // El ItemCarrito se encarga de validar la cantidad > 0
+       
         try {
             const itemExistente = this.#items.find(item => item.producto.id === producto.id);
 
@@ -51,34 +51,32 @@ export class Carrito {
     }
 
     subtotal() {
-        // Requisito D: Suma de ItemCarrito.subtotal()
+        
         return this.#items.reduce((acc, item) => acc + item.subtotal(), 0);
     }
 
-    // Requisito D: Descuento escalonado (sobre el subtotal)
     descuentoEscalonado() {
         const sub = this.subtotal();
         let porcentaje = 0;
 
         if (sub >= 100) {
-            porcentaje = 0.15; // >= 100 → 15 %
+            porcentaje = 0.15; 
         } else if (sub >= 50) {
-            porcentaje = 0.10; // 50–99.99 → 10 %
+            porcentaje = 0.10; 
         } else if (sub >= 20) {
-            porcentaje = 0.05; // 20–49.99 → 5 %
-        } // < 20 → 0 %
+            porcentaje = 0.05;
+        } 
 
         return sub * porcentaje;
     }
 
-    // Requisito D: IGV 18% aplicado después del descuento
+
     igv() {
         const subtotalConDesc = this.subtotal() - this.descuentoEscalonado();
-        // IGV 18%
+   
         return subtotalConDesc * 0.18; 
     }
 
-    // Requisito D: Total = (Subtotal − Descuento) + IGV
     total() {
         return (this.subtotal() - this.descuentoEscalonado() + this.igv());
     }

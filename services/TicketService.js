@@ -1,9 +1,3 @@
-// TicketService
-// Responsabilidad: Formatear y renderizar el ticket final.
-// No usa CHALK, pero sí el formateo de columnas.
-
-// Se asume que Carrito está accesible o se pasa como argumento,
-// ya que esta clase solo consume métodos de Carrito.
 
 export class TicketService {
     static renderTicket(tienda, cliente) {
@@ -21,7 +15,7 @@ export class TicketService {
         console.log(`Cliente: ${cliente.nombre}`);
         console.log(`------------------------------------------------------`);
         
-        // Encabezado de la tabla (ajuste manual de columnas)
+        // Encabezado de la tabla 
         const header = ["PRODUCTO", "CANT.", "PRECIO U.", "SUBTOTAL"];
         console.log(`${header[0].padEnd(25)}${header[1].padEnd(8)}${header[2].padEnd(10)}${header[3].padStart(10)}`);
         console.log(`------------------------------------------------------`);
@@ -35,7 +29,7 @@ export class TicketService {
         });
         
         console.log(`------------------------------------------------------`);
-        // Mostrar totales (Requisito D: Formatear a 2 decimales)
+        // Mostrar totales 
         const subtotal = carrito.subtotal().toFixed(2);
         const descuento = carrito.descuentoEscalonado().toFixed(2);
         const igv = carrito.igv().toFixed(2);

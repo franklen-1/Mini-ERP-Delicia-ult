@@ -1,8 +1,8 @@
-// Clase Catalogo
+
 import { Producto } from './Producto.js';
 
 export class Catalogo {
-    // Requisito: Estructura interna con Map<number, Producto>
+   
     #productos = new Map();
 
     agregar(producto) {
@@ -11,14 +11,13 @@ export class Catalogo {
     }
 
     listar() {
-        return Array.from(this.#productos.values()); // Retorna un array de Productos
+        return Array.from(this.#productos.values()); 
     }
 
     buscarPorId(id) {
         return this.#productos.get(id);
     }
 
-    // Requisito F: Búsqueda por nombre sin distinguir mayúsculas/minúsculas
     buscarPorNombre(nombre) {
         const nombreBusqueda = nombre.toLowerCase();
         return this.listar().filter(producto =>
@@ -26,7 +25,6 @@ export class Catalogo {
         );
     }
 
-    // Requisito G: Top N productos más caros
     topMasCaros(n = 3) {
         return this.listar()
             .sort((a, b) => b.precio - a.precio) // Ordena descendente por precio

@@ -1,8 +1,7 @@
-// ReporteService
-// Responsabilidad: Generar y mostrar reportes estadísticos.
+
 
 export class ReporteService {
-    // Requisito G: Top 3 productos más caros
+    // Top 3 productos más caros
     static topMasCaros(catalogo, n = 3) {
         console.log(`\n--- TOP ${n} PRODUCTOS MÁS CAROS ---`);
         const top = catalogo.topMasCaros(n);
@@ -18,7 +17,7 @@ export class ReporteService {
         console.log(`-----------------------------------\n`);
     }
 
-    // Requisito G: Más vendidos en la sesión (histórico)
+    // Más vendidos en la sesión 
     static masVendidos(ventas) {
         console.log(`\n--- PRODUCTOS MÁS VENDIDOS (Histórico Acumulado) ---`);
         const conteo = new Map();
@@ -36,7 +35,7 @@ export class ReporteService {
 
         const ranking = Array.from(conteo.values())
             .sort((a, b) => b.cantidad - a.cantidad)
-            .slice(0, 5); // Muestra el Top 5 general
+            .slice(0, 5); 
 
         if (ranking.length === 0) {
             console.log("Aún no se han registrado ventas.");
@@ -49,7 +48,7 @@ export class ReporteService {
         console.log(`------------------------------------------------------\n`);
     }
 
-    // Requisito G: Resumen del carrito actual
+    //Resumen del carrito actual
     static resumenCarrito(carrito) {
         const subtotal = carrito.subtotal().toFixed(2);
         const descuento = carrito.descuentoEscalonado().toFixed(2);
